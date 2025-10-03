@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soma Bookkeeping</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(72, 187, 120, 0.3);
+        }
+
+        .login-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: 100px auto;
+        }
+
+        .login-section h2 {
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .course-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .course-card p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .lessons-count {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .progress-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-completed {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .badge-progress {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .course-detail {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .back-btn {
+            background: #e0e0e0;
+            color: #333;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #d0d0d0;
+            transform: translateX(-3px);
+        }
+
+        .course-header {
+            margin-bottom: 30px;
+        }
+
+        .course-header h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .course-header p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .lessons-list {
+            margin-top: 30px;
+        }
+
+        .lesson-item {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .lesson-item h4 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .lesson-item p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .complete-btn {
+            margin-top: 30px;
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .page-title {
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Page -->
+        <div id="loginPage" class="login-section">
+            <h2>Welcome to Soma Bookkeeping</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+        </div>
+
+        <!-- Home Page -->
+        <div id="homePage" class="hidden">
+            <header>
+                <div class="logo">📚Soma Bookkeeping</div>
+                <div class="user-info">
+                    <span class="user-name" id="displayName"></span>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </header>
+
+            <div class="page-title">Your Learning Journey</div>
+            <div class="page-subtitle">Master the art of bookkeeping with our comprehensive courses</div>
+
+            <div class="courses-grid" id="coursesGrid"></div>
+        </div>
+
+        <!-- Course Detail Page -->
+        <div id="courseDetailPage" class="hidden">
+            <header>
+                <div class="logo">📚 Soma Bookkeeping</div>
+                <div class="user-info">
+                    <span class="user-name" id="displayName2"></span>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </header>
+
+            <div class="course-detail">
+                <button class="back-btn" onclick="backToHome()">← Back to Courses</button>
+                <div class="course-header">
+                    <h2 id="courseTitle"></h2>
+                    <p id="courseDescription"></p>
+                </div>
+
+                <h3 style="margin-bottom: 15px; color: #333;">Course Lessons</h3>
+                <div class="lessons-list" id="lessonsList"></div>
+
+                <button class="btn btn-success complete-btn" id="completeBtn" onclick="completeCourse()">
+                    Mark Course as Completed
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Course data
+        const courses = [
+            {
+                id: 1,
+                title: "Introduction to Bookkeeping",
+                description: "Learn the fundamentals of bookkeeping including double-entry system, financial statements, and basic accounting principles.",
+                lessons: [
+                    { title: "What is Bookkeeping?", content: "Understanding the basics and importance of bookkeeping" },
+                    { title: "Double-Entry System", content: "Master the fundamental concept of debits and credits" },
+                    { title: "Chart of Accounts", content: "Learn how to organize and categorize financial transactions" },
+                    { title: "Recording Transactions", content: "Practice recording daily business transactions" }
+                ],
+                completed: false
+            },
+            {
+                id: 2,
+                title: "Financial Statements Mastery",
+                description: "Deep dive into creating and analyzing income statements, balance sheets, and cash flow statements for business success.",
+                lessons: [
+                    { title: "Income Statement Basics", content: "Understanding revenue, expenses, and profit" },
+                    { title: "Balance Sheet Components", content: "Assets, liabilities, and equity explained" },
+                    { title: "Cash Flow Statement", content: "Tracking the flow of money in your business" },
+                    { title: "Financial Analysis", content: "Reading and interpreting financial statements" },
+                    { title: "Report Preparation", content: "Creating professional financial reports" }
+                ],
+                completed: false
+            },
+            {
+                id: 3,
+                title: "Accounts Payable & Receivable",
+                description: "Master the art of managing what you owe and what others owe you, including invoicing, collections, and vendor management.",
+                lessons: [
+                    { title: "Managing Accounts Receivable", content: "Tracking customer payments and invoices" },
+                    { title: "Credit Management", content: "Setting credit terms and managing risk" },
+                    { title: "Accounts Payable Process", content: "Managing vendor bills and payments" },
+                    { title: "Aging Reports", content: "Creating and analyzing aging reports" }
+                ],
+                completed: false
+            },
+            {
+                id: 4,
+                title: "Payroll Processing",
+                description: "Complete guide to processing payroll, calculating taxes, understanding deductions, and ensuring compliance with regulations.",
+                lessons: [
+                    { title: "Payroll Fundamentals", content: "Understanding gross pay, net pay, and deductions" },
+                    { title: "Tax Withholdings", content: "Federal, state, and local tax calculations" },
+                    { title: "Benefits Administration", content: "Managing employee benefits in payroll" },
+                    { title: "Payroll Reports", content: "Creating compliance reports and summaries" },
+                    { title: "Year-End Processing", content: "W-2s, 1099s, and annual reconciliation" }
+                ],
+                completed: false
+            },
+            {
+                id: 5,
+                title: "Advanced Bookkeeping & Tax Prep",
+                description: "Advanced techniques including bank reconciliation, tax preparation, audit readiness, and year-end closing procedures.",
+                lessons: [
+                    { title: "Bank Reconciliation", content: "Matching books to bank statements accurately" },
+                    { title: "Tax Preparation Basics", content: "Preparing for business tax filing" },
+                    { title: "Audit Preparation", content: "Getting your books audit-ready" },
+                    { title: "Year-End Closing", content: "Closing books for the fiscal year" },
+                    { title: "Advanced Adjustments", content: "Accruals, deferrals, and corrections" }
+                ],
+                completed: false
+            }
+        ];
+
+        let currentUser = null;
+        let currentCourse = null;
+
+        // Check if user data exists in memory
+        let userData = null;
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // Simple validation (in real app, this would be server-side)
+            if (username && password) {
+                currentUser = username;
+                userData = { username, courses: [...courses] };
+                showHomePage();
+            }
+        });
+
+        function showHomePage() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('courseDetailPage').classList.add('hidden');
+            document.getElementById('homePage').classList.remove('hidden');
+            document.getElementById('displayName').textContent = currentUser;
+            renderCourses();
+        }
+
+        function renderCourses() {
+            const grid = document.getElementById('coursesGrid');
+            grid.innerHTML = '';
+
+            userData.courses.forEach(course => {
+                const card = document.createElement('div');
+                card.className = 'course-card';
+                card.onclick = () => showCourseDetail(course.id);
+                
+                card.innerHTML = `
+                    <h3>${course.title}</h3>
+                    <p>${course.description}</p>
+                    <div class="course-meta">
+                        <span class="lessons-count">${course.lessons.length} Lessons</span>
+                        <span class="progress-badge ${course.completed ? 'badge-completed' : 'badge-progress'}">
+                            ${course.completed ? '✓ Completed' : 'In Progress'}
+                        </span>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        function showCourseDetail(courseId) {
+            currentCourse = userData.courses.find(c => c.id === courseId);
+            
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('courseDetailPage').classList.remove('hidden');
+            document.getElementById('displayName2').textContent = currentUser;
+            
+            document.getElementById('courseTitle').textContent = currentCourse.title;
+            document.getElementById('courseDescription').textContent = currentCourse.description;
+            
+            const lessonsList = document.getElementById('lessonsList');
+            lessonsList.innerHTML = '';
+            
+            currentCourse.lessons.forEach((lesson, index) => {
+                const lessonItem = document.createElement('div');
+                lessonItem.className = 'lesson-item';
+                lessonItem.innerHTML = `
+                    <h4>Lesson ${index + 1}: ${lesson.title}</h4>
+                    <p>${lesson.content}</p>
+                `;
+                lessonsList.appendChild(lessonItem);
+            });
+
+            const completeBtn = document.getElementById('completeBtn');
+            if (currentCourse.completed) {
+                completeBtn.textContent = '✓ Course Completed';
+                completeBtn.disabled = true;
+                completeBtn.style.opacity = '0.6';
+                completeBtn.style.cursor = 'not-allowed';
+            } else {
+                completeBtn.textContent = 'Mark Course as Completed';
+                completeBtn.disabled = false;
+                completeBtn.style.opacity = '1';
+                completeBtn.style.cursor = 'pointer';
+            }
+        }
+
+        function completeCourse() {
+            if (currentCourse && !currentCourse.completed) {
+                currentCourse.completed = true;
+                const completeBtn = document.getElementById('completeBtn');
+                completeBtn.textContent = '✓ Course Completed';
+                completeBtn.disabled = true;
+                completeBtn.style.opacity = '0.6';
+                completeBtn.style.cursor = 'not-allowed';
+            }
+        }
+
+        function backToHome() {
+            showHomePage();
+        }
+
+        function logout() {
+            currentUser = null;
+            userData = null;
+            currentCourse = null;
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('courseDetailPage').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+        }
+    </script>
+</body>
+</html>
